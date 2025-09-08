@@ -27,3 +27,11 @@ export interface SuspenseProviderProps {
 export interface ChildrenProps {
   children: ReactNode;
 }
+
+export interface ErrorBoundaryProps {
+  children: ReactNode;
+}
+
+export interface ErrorBoundaryState {
+  hasError: boolean;
+}

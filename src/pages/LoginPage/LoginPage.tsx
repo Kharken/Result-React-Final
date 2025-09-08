@@ -1,3 +1,11 @@
+import { ErrorBoundary } from '@app/error-boundary';
+
+import { LoginForm } from '@entities/login-form';
+
 export const LoginPage = () => {
-  return <div>Login</div>;
+  return (
+    <ErrorBoundary>
+      <LoginForm />
+    </ErrorBoundary>
+  );
 };
