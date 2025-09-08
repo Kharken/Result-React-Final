@@ -3,21 +3,13 @@
     "baseUrl": "./src",
     "paths": {
       "@app/*": ["app/*"],
-      "@store/*": ["app/store/*"],
-      "@hooks/*": ["hooks/*"],
-      "@namespace/*": ["app/store/namespace/*"],
-      "@reducer/*": ["app/store/reducer/*"],
-      "@slice/*": ["app/store/slice/*"],
-      "@service/*": ["service/*"],
-      "@api/*": ["service/api/*"],
       "@pages/*": ["pages/*"],
-      "@components/*": ["components/*"],
-      "@layout/*": ["components/layout/*"],
-      "@app-layout/*": ["components/layout/AppLayout/*"],
-      "@app-header/*": ["components/layout/Header/*"],
-      "@app-footer/*": ["components/layout/Footer/*"],
-      "@app-ui/*": ["components/ui/*"],
-      "@utils/*": ["utils/*"]
+      "@features/*": ["features/*"],
+      "@entities/*": ["entities/*"],
+      "@shared/*": ["shared/*"],
+      "@ui/*": ["shared/ui/*"],
+      "@utils/*": ["shared/utils/*"],
+      "@hooks/*": ["shared/hooks/*"]
     },
     "target": "ESNext",
     "useDefineForClassFields": true,
@@ -35,9 +27,7 @@
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "include": [
-    "src"
-  ],
+  "include": ["src"],
   "references": [
     {
       "path": "./tsconfig.node.json"
