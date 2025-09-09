@@ -4,10 +4,10 @@ import { useNavigate } from 'react-router-dom';
 
 import { routerConfig } from '@app/router/routeConfig';
 
+import { useAuth } from '@features/auth/useAuth';
 import { Button, Container, Group, Stack, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
-import { useAuth } from '@features/auth/useAuth';
 
 export const LoginForm = () => {
   const navigate = useNavigate();

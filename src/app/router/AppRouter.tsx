@@ -31,11 +31,7 @@ export const AppRouter = () => {
         <Routes>
           <Route
             path={routerConfig.index}
-            element={
-              <PrivateRoute>
-                <Notes />
-              </PrivateRoute>
-            }
+            element={<Notes />}
           />
           <Route
             path={routerConfig.notFound}
