@@ -1,3 +1,5 @@
+import Markdown from 'react-markdown';
+
 import { getFormattedDate } from '@utils/getFormattedDate';
 
 import { Group, Paper, Text, Title } from '@mantine/core';
@@ -17,7 +19,7 @@ export const NoteCard = ({ updatedAt, title, textValue }: NotesData) => {
     >
       <Title>{title}</Title>
       <Group>
-        <Text>{textValue}</Text>
+        <Markdown>{textValue}</Markdown>
         <Text>{date}</Text>
       </Group>
     </Paper>

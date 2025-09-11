@@ -4,6 +4,6 @@ import 'dayjs/locale/ru';
 
 dayjs.locale('ru');
 
-export const getFormattedDate = (date: Date) => {
+export const getFormattedDate = (date: Date | null) => {
   return dayjs(date).format('D MMM YYYY, HH:mm');
 };

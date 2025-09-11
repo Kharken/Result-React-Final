@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ChangeEvent, ReactNode } from 'react';
 
 export interface ChildrenProps {
   children: ReactNode;
@@ -40,12 +40,19 @@ export interface NotesData {
   id: string;
   title: string;
   textValue: string;
-  updatedAt: Date;
+  updatedAt: Date | null;
 }
+
+export type AddNote = (note: NotesData | null) => void;
 
 export interface NotesContextValue {
   noteData: NotesData[];
   activeNote: NotesData | null;
-  addNote: (note: NotesData) => void;
+  addNote: AddNote;
   selectNote: (id: string) => void;
+  handleValueChange: (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => void;
+  newNoteValue: NotesData | null;
+  clearNote: () => void;
 }

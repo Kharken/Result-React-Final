@@ -1,17 +1,15 @@
+import { addNewNote } from '@utils/addNewNote';
+
+import { useNote } from '@features/notes/useNote';
 import { AppShell, Button, Flex, Group } from '@mantine/core';
 import { HeaderLogo } from '@ui/header-logo/HeaderLogo';
-import { useNoteContext } from '@hooks/useNoteContext';
-import { NotesData } from '@shared/types/types';
-import { useNote } from '@features/notes/useNote';
 
 export const AppHeader = () => {
-  const { noteData, addNote } = useNote();
-  const emptyNote: NotesData = {
-    id: '3',
-    title: 'New Note',
-    textValue: '',
-    updatedAt: new Date(),
-  };
+  const { addNote, newNoteValue } = useNote();
+  const newNote = addNewNote(newNoteValue);
+
+  // console.log('newNoteValue', newNoteValue);
+  // console.log('newNote', newNote);
 
   return (
     <AppShell.Header
@@ -28,7 +26,7 @@ export const AppHeader = () => {
         <Group>
           <Button
             onClick={() => {
-              addNote(emptyNote);
+              addNote(newNote);
             }}
           >
             Add note
