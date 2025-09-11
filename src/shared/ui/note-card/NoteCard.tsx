@@ -1,9 +1,9 @@
-import { Group, Paper, Text, Title } from '@mantine/core';
-import { NotesData } from '@shared/types/types';
 import { getFormattedDate } from '@utils/getFormattedDate';
 
+import { Group, Paper, Text, Title } from '@mantine/core';
+import { NotesData } from '@shared/types/types';
+
 export const NoteCard = ({ updatedAt, title, textValue }: NotesData) => {
-  console.log(title);
   const date = getFormattedDate(updatedAt);
 
   return (

@@ -1,9 +1,7 @@
 import { Context } from 'react';
 import { createContext } from 'react';
 
-import { NotesData } from '@shared/types/types';
-import { mocksData } from '@shared/mocks/mocks';
+import { NotesContextValue } from '@shared/types/types';
 
-export const NotesContext: Context<NotesData[] | null> = createContext<
-  NotesData[] | null
->(mocksData);
+export const NotesContext: Context<NotesContextValue | null> =
+  createContext<NotesContextValue | null>(null);

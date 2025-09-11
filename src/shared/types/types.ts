@@ -42,3 +42,10 @@ export interface NotesData {
   textValue: string;
   updatedAt: Date;
 }
+
+export interface NotesContextValue {
+  noteData: NotesData[];
+  activeNote: NotesData | null;
+  addNote: (note: NotesData) => void;
+  selectNote: (id: string) => void;
+}
