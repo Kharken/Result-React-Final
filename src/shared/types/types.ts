@@ -35,3 +35,10 @@ export interface ErrorBoundaryProps {
 export interface ErrorBoundaryState {
   hasError: boolean;
 }
+
+export interface NotesData {
+  id: string;
+  title: string;
+  textValue: string;
+  updatedAt: Date;
+}

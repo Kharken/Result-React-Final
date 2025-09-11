@@ -9,6 +9,8 @@ import { Button, Container, Group, Stack, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 
+// TODO - добавить Zod
+
 export const LoginForm = () => {
   const navigate = useNavigate();
   const auth = useAuth();
