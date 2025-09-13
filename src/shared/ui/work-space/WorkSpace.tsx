@@ -1,5 +1,5 @@
-import { Input, Space, Textarea } from '@mantine/core';
 import { useNote } from '@features/notes/useNote';
+import { Input, Space, Textarea } from '@mantine/core';
 import { dataAttrsConfig } from '@shared/const/dataAttrsConfig';
 
 export const WorkSpace = () => {

@@ -2,9 +2,9 @@ import Markdown from 'react-markdown';
 
 import { getFormattedDate } from '@utils/getFormattedDate';
 
+import { useNote } from '@features/notes/useNote';
 import { Group, Paper, Text, Title } from '@mantine/core';
 import { NotesData } from '@shared/types/types';
-import { useNote } from '@features/notes/useNote';
 
 export const NoteCard = ({ updatedAt, title, textValue, id }: NotesData) => {
   const date = getFormattedDate(updatedAt);
@@ -24,7 +24,7 @@ export const NoteCard = ({ updatedAt, title, textValue, id }: NotesData) => {
     >
       <Title>{title}</Title>
       <Group>
-        <Markdown>{textValue}</Markdown>
+        <Markdown>{`${textValue.slice(0, 10)}...`}</Markdown>
         <Text>{date}</Text>
       </Group>
     </Paper>
