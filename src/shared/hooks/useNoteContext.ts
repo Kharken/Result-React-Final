@@ -3,7 +3,6 @@ import { ChangeEvent, useState } from 'react';
 import { dataAttrsConfig } from '@shared/const/dataAttrsConfig';
 import { newNoteInitialValue } from '@shared/const/initialValue';
 import { AddNote, NotesData } from '@shared/types/types';
-import { addNewNote } from '@utils/addNewNote';
 
 export const useNoteContext = () => {
   const [noteData, setNoteData] = useState<NotesData[]>([]);
@@ -36,14 +35,12 @@ export const useNoteContext = () => {
           ...prevState,
           title: event.target.value,
         }));
-        console.log(event.target.dataset.elementType);
         break;
       case dataAttrsConfig.contentDataSet:
         setNewNoteValue((prevState) => ({
           ...prevState,
           textValue: event.target.value,
         }));
-        console.log(event.target.dataset.elementType);
         break;
       default:
         return;

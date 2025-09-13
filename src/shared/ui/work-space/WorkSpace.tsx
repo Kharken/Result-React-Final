@@ -3,11 +3,12 @@ import { useNote } from '@features/notes/useNote';
 import { dataAttrsConfig } from '@shared/const/dataAttrsConfig';
 
 export const WorkSpace = () => {
-  const { handleValueChange } = useNote();
+  const { handleValueChange, newNoteValue } = useNote();
 
   return (
     <div>
       <Input
+        value={newNoteValue?.title}
         variant="unstyled"
         size="lg"
         placeholder="Add note's title"
@@ -22,6 +23,7 @@ export const WorkSpace = () => {
       />
       <Space h="md" />
       <Textarea
+        value={newNoteValue?.textValue}
         autosize
         placeholder="Add your note"
         size="lg"

@@ -5,11 +5,7 @@ import { AppShell, Button, Flex, Group } from '@mantine/core';
 import { HeaderLogo } from '@ui/header-logo/HeaderLogo';
 
 export const AppHeader = () => {
-  const { addNote, newNoteValue } = useNote();
-  const newNote = addNewNote(newNoteValue);
-
-  // console.log('newNoteValue', newNoteValue);
-  // console.log('newNote', newNote);
+  const { addNote, newNoteValue, clearNote } = useNote();
 
   return (
     <AppShell.Header
@@ -26,7 +22,9 @@ export const AppHeader = () => {
         <Group>
           <Button
             onClick={() => {
+              const newNote = addNewNote(newNoteValue);
               addNote(newNote);
+              clearNote();
             }}
           >
             Add note
