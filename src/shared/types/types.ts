@@ -43,7 +43,7 @@ export interface NotesData {
   updatedAt: Date | null;
 }
 
-export type AddNote = (note: NotesData | null) => void;
+export type AddNote = (note: NotesData | null) => Promise<void>;
 
 export interface NotesContextValue {
   noteData: NotesData[];

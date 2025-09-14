@@ -6,6 +6,15 @@ import { HeaderLogo } from '@ui/header-logo/HeaderLogo';
 export const AppHeader = () => {
   const { addNote, newNoteValue, clearNote, selectNote } = useNote();
 
+  const handleAddNote = async () => {
+    const newNote = addNewNote(newNoteValue);
+    if (newNote) {
+      await addNote(newNote);
+      selectNote(newNote.id);
+      clearNote();
+    }
+  };
+
   return (
     <AppShell.Header
       py="md"
@@ -19,18 +28,7 @@ export const AppHeader = () => {
       >
         <HeaderLogo />
         <Group>
-          <Button
-            onClick={() => {
-              const newNote = addNewNote(newNoteValue);
-              if (newNote) {
-                addNote(newNote);
-                selectNote(newNote.id);
-                clearNote();
-              }
-            }}
-          >
-            Add note
-          </Button>
+          <Button onClick={handleAddNote}>Add note</Button>
           <Button>Logout</Button>
         </Group>
       </Flex>
