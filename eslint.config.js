@@ -100,5 +100,7 @@ export default defineConfig([
     '**/dist/',
     'commitlint.config.js',
     'eslint.config.js',
+    'sw.js',
+    '/src/app.js',
   ]),
 ]);

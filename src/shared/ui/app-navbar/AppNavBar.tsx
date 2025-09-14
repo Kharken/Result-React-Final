@@ -1,5 +1,3 @@
-import { ChangeEvent, useState } from 'react';
-
 import { useNote } from '@features/notes/useNote';
 import { AppShell, Input, Space } from '@mantine/core';
 import { IconListSearch } from '@tabler/icons-react';
