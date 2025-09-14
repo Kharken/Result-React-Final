@@ -12,7 +12,6 @@ export const useNoteContext = () => {
   const [activeNote, setActiveNote] = useState<NotesData | null>(null);
   const [isEditing, setIsEditing] = useState(false);
 
-  // Загружаем заметки из IndexedDB при старте
   useEffect(() => {
     (async () => {
       const notes = await db.notes.toArray();
