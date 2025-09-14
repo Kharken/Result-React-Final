@@ -1,5 +1,4 @@
 import { addNewNote } from '@utils/addNewNote';
-
 import { useNote } from '@features/notes/useNote';
 import { AppShell, Button, Flex, Group } from '@mantine/core';
 import { HeaderLogo } from '@ui/header-logo/HeaderLogo';

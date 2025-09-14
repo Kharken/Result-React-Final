@@ -10,13 +10,12 @@ export const AppNavBar = () => {
       px="md"
       py="md"
     >
-      {noteData &&
-        noteData.map((note) => (
-          <NoteCard
-            key={note.id}
-            {...note}
-          />
-        ))}
+      {noteData.map((note) => (
+        <NoteCard
+          key={note.id}
+          {...note}
+        />
+      ))}
     </AppShell.Navbar>
   );
 };
