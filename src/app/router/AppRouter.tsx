@@ -6,6 +6,8 @@ import { SuspenseProvider } from '@app/providers';
 import { PrivateRoute } from '@app/router/components/PrivateRoute';
 import { routerConfig } from '@app/router/routeConfig';
 
+import { Loader } from '@mantine/core';
+
 const Login = lazy(() =>
   import('@pages/LoginPage/LoginPage').then((module) => ({
     default: module.LoginPage,
@@ -27,7 +29,18 @@ const NotFound = lazy(() =>
 export const AppRouter = () => {
   return (
     <BrowserRouter>
-      <SuspenseProvider fallback={<h1>Loading...</h1>}>
+      <SuspenseProvider
+        fallback={
+          <Loader
+            size="xl"
+            style={{
+              position: 'fixed',
+              top: '50%',
+              left: '50%',
+            }}
+          />
+        }
+      >
         <Routes>
           <Route
             path={routerConfig.index}
