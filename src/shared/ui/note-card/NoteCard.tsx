@@ -8,7 +8,7 @@ import { NotesData } from '@shared/types/types';
 
 export const NoteCard = ({ updatedAt, title, textValue, id }: NotesData) => {
   const date = getFormattedDate(updatedAt);
-  const { selectNote } = useNote();
+  const { selectNote, handleEditClick } = useNote();
 
   return (
     <Paper

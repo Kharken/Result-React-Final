@@ -7,10 +7,15 @@ export const NotesProvider = ({ children }: ChildrenProps) => {
   const {
     noteData,
     activeNote,
+    isEditing,
     addNote,
     selectNote,
-    handleValueChange,
+    handleTitleChange,
+    handleTextValueChange,
+    handleEditClick,
     newNoteValue,
+    updateNote,
+    deleteNote,
     clearNote,
   } = useNoteContext();
 
@@ -19,10 +24,15 @@ export const NotesProvider = ({ children }: ChildrenProps) => {
       value={{
         noteData,
         activeNote,
+        isEditing,
         addNote,
         selectNote,
-        handleValueChange,
+        handleTitleChange,
+        handleTextValueChange,
+        handleEditClick,
         newNoteValue,
+        updateNote,
+        deleteNote,
         clearNote,
       }}
     >

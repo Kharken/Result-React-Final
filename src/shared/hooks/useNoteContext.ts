@@ -1,6 +1,5 @@
 import { ChangeEvent, useState } from 'react';
 
-import { dataAttrsConfig } from '@shared/const/dataAttrsConfig';
 import { newNoteInitialValue } from '@shared/const/initialValue';
 import { AddNote, NotesData } from '@shared/types/types';
 
@@ -12,6 +11,8 @@ export const useNoteContext = () => {
 
   const [activeNote, setActiveNote] = useState<NotesData | null>(null);
 
+  const [isEditing, setIsEditing] = useState(false);
+
   const addNote: AddNote = (noteData: NotesData | null) => {
     noteData && setNoteData((prevNotes) => [noteData, ...prevNotes]);
   };
@@ -21,39 +22,55 @@ export const useNoteContext = () => {
       setActiveNote(noteData.find((note) => note.id === id) ?? null);
     }
   };
+  const updateNote = (id: string, content: Partial<NotesData>) => {
+    setNoteData((prev) =>
+      prev.map((note) =>
+        note.id === id ? { ...note, ...content, updatedAt: new Date() } : note,
+      ),
+    );
+    if (activeNote?.id === id) {
+      setActiveNote((prev) => (prev ? { ...prev, ...content } : prev));
+    }
+  };
+
+  const deleteNote = (id: string) => {
+    setNoteData((prev) => prev.filter((note) => note.id !== id));
+    setActiveNote(null);
+  };
 
   const clearNote = () => {
     setNewNoteValue(newNoteInitialValue);
   };
 
-  const handleValueChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    switch (event.target.dataset.elementType) {
-      case dataAttrsConfig.titleDataSet:
-        setNewNoteValue((prevState) => ({
-          ...prevState,
-          title: event.target.value,
-        }));
-        break;
-      case dataAttrsConfig.contentDataSet:
-        setNewNoteValue((prevState) => ({
-          ...prevState,
-          textValue: event.target.value,
-        }));
-        break;
-      default:
-        return;
+  const handleTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setNewNoteValue((prevState) => ({
+      ...prevState,
+      title: event.target.value,
+    }));
+  };
+
+  const handleTextValueChange = (val?: string) => {
+    if (val) {
+      activeNote && updateNote(activeNote.id, { textValue: val });
     }
+  };
+
+  const handleEditClick = () => {
+    setIsEditing(!isEditing);
   };
 
   return {
     noteData,
     activeNote,
+    isEditing,
     addNote,
     selectNote,
-    handleValueChange,
+    handleTitleChange,
+    handleTextValueChange,
+    handleEditClick,
     newNoteValue,
     clearNote,
+    updateNote,
+    deleteNote,
   };
 };

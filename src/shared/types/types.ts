@@ -48,11 +48,14 @@ export type AddNote = (note: NotesData | null) => void;
 export interface NotesContextValue {
   noteData: NotesData[];
   activeNote: NotesData | null;
+  isEditing: boolean;
   addNote: AddNote;
   selectNote: (id: string) => void;
-  handleValueChange: (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => void;
+  handleTitleChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  handleTextValueChange: (val?: string) => void;
+  handleEditClick: () => void;
   newNoteValue: NotesData | null;
+  updateNote: (id: string, content: Partial<NotesData>) => void;
+  deleteNote: (id: string) => void;
   clearNote: () => void;
 }

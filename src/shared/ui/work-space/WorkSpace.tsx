@@ -1,11 +1,19 @@
 import { useNote } from '@features/notes/useNote';
-import { Input, Space, Textarea } from '@mantine/core';
-import { dataAttrsConfig } from '@shared/const/dataAttrsConfig';
+import { Input, Space, Text } from '@mantine/core';
+import MDEditor from '@uiw/react-md-editor';
 
 export const WorkSpace = () => {
-  const { handleValueChange, newNoteValue } = useNote();
+  const {
+    handleTitleChange,
+    newNoteValue,
+    handleTextValueChange,
+    isEditing,
+    activeNote,
+  } = useNote();
 
-  return (
+  console.log(isEditing);
+
+  return isEditing ? (
     <div>
       <Input
         value={newNoteValue?.title}
@@ -18,24 +26,18 @@ export const WorkSpace = () => {
             fontSize: '32px',
           },
         }}
-        onChange={handleValueChange}
-        data-element-type={dataAttrsConfig.titleDataSet}
+        onChange={handleTitleChange}
       />
       <Space h="md" />
-      <Textarea
+      <MDEditor
         value={newNoteValue?.textValue}
-        autosize
-        placeholder="Add your note"
-        size="lg"
-        variant="unstyled"
-        styles={{
-          input: {
-            fontSize: '24px',
-          },
-        }}
-        onChange={handleValueChange}
-        data-element-type={dataAttrsConfig.contentDataSet}
+        onChange={handleTextValueChange}
       />
+    </div>
+  ) : (
+    <div>
+      <Text>{activeNote?.title}</Text>
+      <Text>{activeNote?.textValue}</Text>
     </div>
   );
 };
